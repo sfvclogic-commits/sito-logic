@@ -1301,11 +1301,12 @@ body::after{ opacity:.09 }
       <div class="footer__col">
         <p class="footer__title">Servizi</p>
         <ul>
-          <li><a class="alink" href="#services"><span data-h="x=4;o=.65" data-hs="320,22">Branding</span></a></li>
-          <li><a class="alink" href="#services"><span data-h="x=4;o=.65" data-hs="320,22">Web design &amp; development</span></a></li>
-          <li><a class="alink" href="#services"><span data-h="x=4;o=.65" data-hs="320,22">Social media marketing</span></a></li>
-          <li><a class="alink" href="#services"><span data-h="x=4;o=.65" data-hs="320,22">Foto e video production</span></a></li>
+          <li><a class="alink" href="branding.html"><span data-h="x=4;o=.65" data-hs="320,22">Branding</span></a></li>
+          <li><a class="alink" href="web-design.html"><span data-h="x=4;o=.65" data-hs="320,22">Web design &amp; development</span></a></li>
+          <li><a class="alink" href="social-media.html"><span data-h="x=4;o=.65" data-hs="320,22">Social media marketing</span></a></li>
+          <li><a class="alink" href="foto-video.html"><span data-h="x=4;o=.65" data-hs="320,22">Foto e video production</span></a></li>
           <li><a class="alink" href="servizi-ai.html"><span data-h="x=4;o=.65" data-hs="320,22">Servizi AI</span></a></li>
+          <li><a class="alink" href="motion-graphic.html"><span data-h="x=4;o=.65" data-hs="320,22">Motion graphic</span></a></li>
         </ul>
       </div>
       <div class="footer__col">
@@ -1460,6 +1461,7 @@ const VIDEOS = [
   { title:'Web design & development', text:'Siti che trasformano le visite in richieste.', src:'video/servizio-web.mp4', poster:'video/servizio-web.jpg' },
   { title:'Social media marketing', text:'Contenuti che si notano.', src:'video/servizio-social.mp4', poster:'video/servizio-social.jpg' },
   { title:'Foto e video production', text:'Immagini che raccontano la tua attività.', src:'video/servizio-foto.mp4', poster:'video/servizio-foto.jpg' },
+  { title:'Servizi AI', text:'Clienti che tornano, telefono che risponde.', src:'video/servizio-ai.mp4', poster:'video/servizio-ai.jpg' },
   { title:'Motion graphic', text:'Contenuti animati su misura, come questi video.', src:'video/servizio-panoramica.mp4', poster:'video/servizio-panoramica.jpg' },
 ];
 // Published work: names, links and short descriptions to be filled in
@@ -1471,23 +1473,26 @@ const PORTFOLIO = [
 const SERVICES = [
   ['01','Branding','Un brand nuovo, riconoscibile ovunque.',
    'Ridisegniamo l\'identità della tua attività: logo, pattern, palette, slogan e tono di voce. Creiamo anche personaggi e mascotte, e costruiamo un brand intorno all\'azienda.',
-   ['Logo e marchio','Pattern e palette','Slogan e tono di voce','Personaggi e mascotte','Manuale del brand']],
+   ['Logo e marchio','Pattern e palette','Slogan e tono di voce','Personaggi e mascotte','Manuale del brand'], 'branding.html'],
   ['02','Web design & development','Siti pensati per trasformare le visite in richieste.',
    'Siti web, landing page e gestionali su misura, veloci e facili da usare anche dal telefono. Costruiti per far scrivere o prenotare chi arriva.',
-   ['Siti web e landing page','Gestionali su misura','Modulo di contatto o prenotazione','Statistiche delle visite']],
+   ['Siti web e landing page','Gestionali su misura','Modulo di contatto o prenotazione','Statistiche delle visite'], 'web-design.html'],
   ['03','Social media marketing','Contenuti che si notano.',
    'Piano editoriale, contenuti e gestione dei profili, sempre coerenti con il tuo brand.',
-   ['Piano editoriale mensile','Foto, grafiche e reel','Pubblicazione e risposte','Report dei risultati']],
+   ['Piano editoriale mensile','Foto, grafiche e reel','Pubblicazione e risposte','Report dei risultati'], 'social-media.html'],
   ['04','Foto e video production','Immagini che raccontano la tua attività.',
    'Servizi fotografici, video, riprese con il drone e contenuti in motion graphic per mostrare la tua attività al meglio, sul sito e sui social.',
-   ['Servizio fotografico','Video e reel','Riprese con il drone','Contenuti in motion graphic','Montaggio']],
+   ['Servizio fotografico','Video e reel','Riprese con il drone','Contenuti in motion graphic','Montaggio'], 'foto-video.html'],
   ['05','Servizi AI','Clienti che tornano, telefono che risponde.',
    'Ricontattiamo i clienti che non senti da tempo, con messaggi che approvi tu. Se serve, aggiungiamo un assistente al telefono, foto e video dei prodotti e una selezione dei bandi.',
    ['Recupero clienti','Receptionist AI','Foto e video per e-commerce','Radar bandi'], 'servizi-ai.html'],
+  ['06','Motion graphic','Spiega cosa fai in trenta secondi.',
+   'Contenuti animati su misura, come i video di questo sito. Disegni, testi e movimento per far capire la tua attività a colpo d\'occhio.',
+   ['Video per il sito','Contenuti per i social','Marchio animato'], 'motion-graphic.html'],
 ];
 const STATS = [
   { value:3,   suffix:'',     label:'Progetti già online, da visitare' },
-  { value:5,   suffix:'',     label:'Servizi, da un\'unica squadra' },
+  { value:6,   suffix:'',     label:'Servizi, da un\'unica squadra' },
   { value:24,  suffix:' ore', label:'Il tempo massimo per risponderti' },
   { value:20,  suffix:' min', label:'La prima videochiamata, gratuita e senza impegno' },
 ];
@@ -1554,7 +1559,8 @@ $('#srows').innerHTML = SERVICES.map(([n, t, d, long, items, link], i) => `
     <div class="sdrop" id="sdrop${i}"><div class="sdrop__in">
       <p class="sdrop__lead">${long}</p>
       <ul class="sdrop__list">${items.map(x => `<li>${x}</li>`).join('')}</ul>
-      ${link ? `<a class="pill pill--dark has-arrow" style="margin-top:1.25rem" href="${link}"><span class="pill__in">Scopri i servizi AI <span class="pill__badge"><svg class="i"><use href="#i-arrow"/></svg></span></span></a>` : VIDEOS[i]?.src ? `<video class="sdrop__vid" controls playsinline preload="none" poster="${VIDEOS[i].poster}" src="${VIDEOS[i].src}" aria-label="Video: ${t}"></video>` : ''}
+      ${link ? `<a class="pill pill--dark has-arrow" style="justify-self:start;grid-column:1/-1" href="${link}" aria-label="Scopri il servizio: ${t}"><span class="pill__in">Scopri il servizio <span class="pill__badge"><svg class="i"><use href="#i-arrow"/></svg></span></span></a>` : ''}
+      ${VIDEOS[i]?.src ? `<video class="sdrop__vid" controls playsinline preload="none" poster="${VIDEOS[i].poster}" src="${VIDEOS[i].src}" aria-label="Video: ${t}"></video>` : ''}
     </div></div>
   </li>`).join('');
 // hover opens the panel on desktop; tap toggles it on touch
