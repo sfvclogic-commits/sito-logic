@@ -1305,6 +1305,7 @@ body::after{ opacity:.09 }
           <li><a class="alink" href="#services"><span data-h="x=4;o=.65" data-hs="320,22">Web design &amp; development</span></a></li>
           <li><a class="alink" href="#services"><span data-h="x=4;o=.65" data-hs="320,22">Social media marketing</span></a></li>
           <li><a class="alink" href="#services"><span data-h="x=4;o=.65" data-hs="320,22">Foto e video production</span></a></li>
+          <li><a class="alink" href="servizi-ai.html"><span data-h="x=4;o=.65" data-hs="320,22">Servizi AI</span></a></li>
         </ul>
       </div>
       <div class="footer__col">
@@ -1398,6 +1399,7 @@ body::after{ opacity:.09 }
             <label><input type="checkbox" name="servizi" value="Social media marketing" /><span>Social media</span></label>
             <label><input type="checkbox" name="servizi" value="Foto e video" /><span>Foto e video</span></label>
             <label><input type="checkbox" name="servizi" value="Motion graphic" /><span>Motion graphic</span></label>
+            <label><input type="checkbox" name="servizi" value="Servizi AI" /><span>Servizi AI</span></label>
             <label><input type="checkbox" name="servizi" value="Altro" id="f-altro-chk" /><span>Altro</span></label>
           </div>
           <input id="f-altro" name="altro" type="text" placeholder="Scrivici di cosa hai bisogno" aria-label="Altro: di cosa hai bisogno" hidden style="margin-top:.6rem; width:100%; border:1px solid #e1e1e1; background:rgba(239,239,239,.5); border-radius:.875rem; padding:.75rem 1rem; font:inherit; font-size:.875rem" />
@@ -1479,10 +1481,13 @@ const SERVICES = [
   ['04','Foto e video production','Immagini che raccontano la tua attività.',
    'Servizi fotografici, video, riprese con il drone e contenuti in motion graphic per mostrare la tua attività al meglio, sul sito e sui social.',
    ['Servizio fotografico','Video e reel','Riprese con il drone','Contenuti in motion graphic','Montaggio']],
+  ['05','Servizi AI','Clienti che tornano, telefono che risponde.',
+   'Ricontattiamo i clienti che non senti da tempo, con messaggi che approvi tu. Se serve, aggiungiamo un assistente al telefono, foto e video dei prodotti e una selezione dei bandi.',
+   ['Recupero clienti','Receptionist AI','Foto e video per e-commerce','Radar bandi'], 'servizi-ai.html'],
 ];
 const STATS = [
   { value:3,   suffix:'',     label:'Progetti già online, da visitare' },
-  { value:4,   suffix:'',     label:'Servizi, da un\'unica squadra' },
+  { value:5,   suffix:'',     label:'Servizi, da un\'unica squadra' },
   { value:24,  suffix:' ore', label:'Il tempo massimo per risponderti' },
   { value:20,  suffix:' min', label:'La prima videochiamata, gratuita e senza impegno' },
 ];
@@ -1536,7 +1541,7 @@ $('#cards').innerHTML = PORTFOLIO.map((p, i) => `
     </a>
   </li>`).join('');
 
-$('#srows').innerHTML = SERVICES.map(([n, t, d, long, items], i) => `
+$('#srows').innerHTML = SERVICES.map(([n, t, d, long, items, link], i) => `
   <li class="rv sitem" style="--ry:24px;--rdl:${i*80}ms">
     <button type="button" class="sbtn" aria-expanded="false" aria-controls="sdrop${i}">
       <div class="srow">
@@ -1549,7 +1554,7 @@ $('#srows').innerHTML = SERVICES.map(([n, t, d, long, items], i) => `
     <div class="sdrop" id="sdrop${i}"><div class="sdrop__in">
       <p class="sdrop__lead">${long}</p>
       <ul class="sdrop__list">${items.map(x => `<li>${x}</li>`).join('')}</ul>
-      ${VIDEOS[i]?.src ? `<video class="sdrop__vid" controls playsinline preload="none" poster="${VIDEOS[i].poster}" src="${VIDEOS[i].src}" aria-label="Video: ${t}"></video>` : ''}
+      ${link ? `<a class="pill pill--dark has-arrow" style="margin-top:1.25rem" href="${link}"><span class="pill__in">Scopri i servizi AI <span class="pill__badge"><svg class="i"><use href="#i-arrow"/></svg></span></span></a>` : VIDEOS[i]?.src ? `<video class="sdrop__vid" controls playsinline preload="none" poster="${VIDEOS[i].poster}" src="${VIDEOS[i].src}" aria-label="Video: ${t}"></video>` : ''}
     </div></div>
   </li>`).join('');
 // hover opens the panel on desktop; tap toggles it on touch
@@ -2506,6 +2511,8 @@ $$('[data-nav]').forEach(b => b.addEventListener('click', () => {
   const id = b.dataset.nav;
   id === 'contact' ? openModal() : scrollToId(id);
 }));
+// arriving from another page with index.html#contact opens the request panel
+if (location.hash === '#contact') addEventListener('logic:ready', openModal, { once:true });
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!modal.hidden) closeModal(); else if (!team.hidden) closeTeam(); else if (!menu.hidden) closeMenu();
