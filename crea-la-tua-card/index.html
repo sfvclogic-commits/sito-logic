@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crea la fidelity card della tua attività | Lune Logic</title>
+<meta name="description" content="Descrivi la card che vorresti e la vedi disegnarsi: colori, disegni e timbri solo tuoi. 30 giorni gratis, poi 35 € al mese per sede.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://lunelogic.it/crea-la-tua-card/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a2520'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23d8bc7e'/%3E%3C/svg%3E">
+<link rel="preload" href="font/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F4EE,#151311);--carta:light-dark(#FFFFFF,#201D1A);--ink:light-dark(#1C1714,#F3EEE6);--testo:light-dark(#3E3530,#DDD4C8);--tenue:light-dark(#7A6E66,#A89C90);--filo:light-dark(#E4DDD2,#38322C);--acc:light-dark(#1C1714,#F3EEE6);
+--c1:#3A2520;--c2:#D8BC7E;--disp:"Bodoni Moda",Didot,Georgia,serif;--corpo:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--testo);font:16px/1.55 var(--corpo);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:400;color:var(--ink);line-height:1.08;margin:0}
+h1{font-size:clamp(34px,7vw,52px);font-style:italic}
+h2{font-size:26px;font-style:italic}
+p{margin:.4em 0}
+button,.btn{font:600 16px/1 var(--corpo);min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+button.chiaro{background:transparent;color:var(--ink);border:1.5px solid var(--filo)}
+button:focus-visible,input:focus-visible,select:focus-visible,label.scelta:focus-within{outline:3px solid #C9A45C;outline-offset:2px}
+input,select{font:16px var(--corpo);width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--filo);border-radius:12px;background:var(--carta);color:var(--ink)}
+label.campo{display:block;margin:14px 0 0;font-weight:500;color:var(--ink)}
+label.campo>span{display:block;font-size:14px;margin-bottom:6px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;max-width:1240px;margin:0 auto}
+.marca{font:italic 20px var(--disp);color:var(--ink)}
+.marca b{font-style:normal;font-weight:500}
+.intro{max-width:1240px;margin:0 auto;padding:10px 20px 0}
+.intro p{max-width:560px;font-size:17px}
+.griglia{max-width:1240px;margin:0 auto;padding:20px;display:grid;gap:28px}
+@media(min-width:900px){.griglia{grid-template-columns:minmax(0,1fr) minmax(0,440px);align-items:start}.vista{position:sticky;top:20px}}
+.passo{background:var(--carta);border:1px solid var(--filo);border-radius:22px;padding:22px;margin-bottom:16px}
+.passo h2 small{font:600 13px var(--corpo);color:var(--tenue);font-style:normal;display:block;margin-bottom:6px}
+.tipi,.palette{display:grid;gap:8px;margin-top:12px}
+.tipi{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.palette{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+label.scelta{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;border:1.5px solid var(--filo);border-radius:14px;cursor:pointer;font-weight:500;color:var(--ink);font-size:15px}
+label.scelta input{position:absolute;opacity:0;pointer-events:none}
+label.scelta:has(input:checked){border-color:var(--ink);background:light-dark(#F3EEE6,#2A2521)}
+.tond{width:28px;height:28px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.riga{display:flex;gap:12px;flex-wrap:wrap}.riga>*{flex:1 1 160px}
+.colori{display:flex;gap:12px;margin-top:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.colori input{width:56px;height:44px;padding:2px;min-height:0}
+.carica{display:flex;gap:12px;align-items:center;margin-top:8px}
+.carica .anteprima-logo{width:56px;height:56px;border-radius:12px;border:1.5px dashed var(--filo);display:grid;place-items:center;overflow:hidden;flex:none;font:italic 24px var(--disp);color:var(--tenue)}
+.carica img{width:100%;height:100%;object-fit:contain}
+.nota{font-size:13px;color:var(--tenue)}
+/* anteprima */
+.qr{width:58px;height:58px;background:#fff;border-radius:8px;padding:5px;display:grid;grid-template-columns:repeat(7,1fr);gap:1px}.qr span{background:#111}.qr span.v{background:transparent}
+.vista h3{font:600 13px var(--corpo);color:var(--tenue);margin:0 0 10px}
+.azioni{display:grid;gap:10px;margin-top:14px}
+/* prezzo */
+.prezzo{max-width:1240px;margin:10px auto 0;padding:0 20px 60px}
+.prezzo .box{background:var(--ink);color:var(--bg);border-radius:26px;padding:28px;display:grid;gap:22px}
+@media(min-width:800px){.prezzo .box{grid-template-columns:1fr 1fr;align-items:center}}
+.prezzo h2{color:var(--bg)}
+.cifra{font:400 clamp(56px,12vw,84px)/1 var(--disp);color:var(--bg)}
+.cifra small{font:500 18px var(--corpo);opacity:.75}
+.prezzo ul{margin:10px 0 0;padding-left:18px;opacity:.9}
+.prezzo button{background:#D8BC7E;color:#1C1714;width:100%;min-height:58px;font-size:18px}
+.prezzo .nota{color:inherit;opacity:.7}
+/* regalo */
+.festa{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:radial-gradient(80% 60% at 50% 42%,color-mix(in srgb,var(--c1),#fff 12%),color-mix(in srgb,var(--c1),#000 70%) 80%)}
+.festa.on{display:flex}
+.festa h2{color:#fff;font-size:34px;margin-top:18px}
+.festa p{opacity:.85;max-width:320px}
+.pacco{width:140px;height:140px;position:relative;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.pacco .s{position:absolute;left:12px;right:12px;bottom:0;height:88px;background:color-mix(in srgb,var(--c2),#8a3a20 55%);border-radius:8px}
+.pacco .c{position:absolute;left:0;right:0;top:28px;height:28px;background:color-mix(in srgb,var(--c2),#8a3a20 40%);border-radius:8px;transition:transform .6s,opacity .6s .3s}
+.pacco .n{position:absolute;left:50%;width:20px;margin-left:-10px;top:28px;bottom:0;background:var(--c2)}
+.pacco.aperto .c{transform:translateY(-90px) rotate(-18deg);opacity:0}
+.svelato{display:none;flex-direction:column;align-items:center}.svelato.on{display:flex;animation:sale .6s both}
+@keyframes sale{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.svelato .medaglia{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c2),#fff 55%),var(--c2) 45%,color-mix(in srgb,var(--c2),#000 35%));color:color-mix(in srgb,var(--c1),#000 20%);font:italic 52px var(--disp);box-shadow:0 20px 40px rgba(0,0,0,.4);overflow:hidden}
+.svelato .medaglia img{width:70%;height:70%;object-fit:contain}
+.modale{position:fixed;inset:0;z-index:30;background:rgba(20,14,10,.6);display:none;place-items:center;padding:20px}
+.modale.on{display:grid}
+.modale>div{background:var(--carta);border-radius:22px;padding:24px;max-width:420px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.btn-logo{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid rgba(0,0,0,.18);border-radius:999px;font-size:14px;cursor:pointer;background:#fff}.btn-logo input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.btn-logo:focus-within{outline:2px solid #b8935a}
+
+.vista h3{display:flex;justify-content:space-between;gap:10px}
+label.btn-logo{background:var(--carta);color:var(--ink);border-color:var(--filo);min-height:48px;position:relative}
+.gcard{transition:transform .25s ease-out}
+.chat{margin-top:14px;border:1.5px solid var(--filo);border-radius:18px;overflow:hidden;background:var(--bg)}
+.chat .testata{padding:12px 16px;border-bottom:1px solid var(--filo);font-size:14px;background:var(--carta)}.chat .testata b{color:var(--ink);display:block;font-size:15px}
+#log{height:400px;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg,.prova{flex:none}.msg{max-width:88%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.msg.lei{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:5px}
+.msg.noi{align-self:flex-start;background:var(--carta);border:1px solid var(--filo);color:var(--ink);border-bottom-left-radius:5px}
+.msg a{color:inherit;font-weight:600}
+.prova{align-self:flex-start;display:block;width:min(290px,100%);min-height:0;height:auto;padding:0;background:none;border-radius:18px;white-space:normal;text-align:left;font-weight:400}
+.prova .gcard{--gn:20px;padding:16px;border-radius:16px;box-shadow:0 10px 20px -8px rgba(20,14,10,.5);pointer-events:none}.prova .gcard[data-posa=insegna]{--gn:26px}
+.prova .gcard::after{inset:6px;border-radius:11px}.prova .glogo{width:34px;height:34px}.prova .gtimbri{margin:12px 0 2px;gap:5px}
+.prova small{display:block;font:500 13px var(--corpo);color:var(--tenue);padding:7px 2px 2px}
+.prova.ora small{color:var(--ink);font-weight:600}
+.idee{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-top:1px solid var(--filo);scrollbar-width:none}
+.idee button{min-height:44px;padding:0 15px;font-size:14px;font-weight:500;background:var(--carta);color:var(--ink);border:1px solid var(--filo);flex:none}
+.scrivi{display:flex;gap:8px;padding:10px;background:var(--carta);border-top:1px solid var(--filo)}
+.scrivi button{flex:none;padding:0 18px}
+details.mano{margin-top:16px}details.mano summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.prezzo a.btn{background:#D8BC7E;color:#1C1714;width:100%;min-height:58px;font-size:18px}
+.piede{max-width:1240px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:var(--tenue)}.piede a{color:inherit;display:inline-block;padding:12px 0}
+a:focus-visible,summary:focus-visible{outline:3px solid #C9A45C;outline-offset:2px}
+@media(max-width:899px){.griglia{padding:16px 14px}.passo{padding:18px 14px}#log{height:430px}.scrivi button{padding:0 14px}}
+@media(max-width:560px){.prova{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><a class="marca" href="https://lunelogic.it/" style="text-decoration:none;padding:10px 0"><b>Lune</b> Logic</a><span class="nota">30 giorni gratis</span></header>
+<main>
+<section class="intro">
+  <h1>Crea la fidelity card della tua attività</h1>
+  <p>Scrivi come la vuoi e la vedi disegnarsi. I tuoi clienti la aprono sul telefono inquadrando un codice, senza app da scaricare.</p>
+</section>
+
+<div class="griglia">
+<form id="f" novalidate>
+  <div class="passo">
+    <h2><small>1 di 3</small>La tua attività</h2>
+    <label class="campo"><span>Nome dell’attività</span><input id="nome" maxlength="40" placeholder="Es. Caffè Centrale" autocomplete="organization"></label>
+    <div class="tipi" id="tipi" role="radiogroup" aria-label="Tipo di attività"></div>
+    <p class="campo" style="margin-top:14px;font-size:14px">Logo (facoltativo)</p>
+    <div class="carica"><div class="anteprima-logo" id="logo-mini">A</div><label class="btn-logo">Carica il logo<input type="file" id="logo" accept="image/png,image/jpeg,image/webp" aria-label="Carica il logo"></label><button type="button" class="chiaro" id="via-logo" hidden>Togli</button></div>
+    <p class="nota" id="logo-err" role="alert"></p>
+  </div>
+
+  <div class="passo">
+    <h2><small>2 di 3</small>La tua grafica</h2>
+    <p>Descrivila con parole tue: colori, disegni, stile. Ogni card nasce diversa dalle altre.</p>
+    <div class="chat">
+      <div class="testata"><b>Assistente della grafica</b>Risposte automatiche, la card cambia subito</div>
+      <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversazione sulla grafica"></div>
+      <div class="idee" id="idee" aria-label="Idee pronte"></div>
+      <div class="scrivi"><input id="frase" maxlength="200" enterkeyhint="send" autocomplete="off" placeholder="Es. verde con foglie d’oro" aria-label="Descrivi la grafica che vorresti"><button type="button" id="invia">Invia</button></div>
+    </div>
+    <details class="mano"><summary>Preferisco scegliere i colori a mano</summary>
+      <div class="colori"><label>Card <input type="color" id="col1"></label><label>Timbri e scritte <input type="color" id="col2"></label></div>
+    </details>
+  </div>
+
+  <div class="passo">
+    <h2><small>3 di 3</small>Timbri e premio</h2>
+    <p class="nota" id="vale"></p>
+    <label class="campo"><span>Quanti timbri per il premio</span><select id="n"><option>5</option><option>6</option><option>8</option><option>10</option></select></label>
+    <label class="campo"><span>Il premio</span><input id="premio" maxlength="60"></label>
+    <p class="nota">Il primo timbro è in regalo quando il cliente si iscrive.</p>
+  </div>
+</form>
+
+<aside class="vista" aria-label="Anteprima">
+  <h3><span>Così la vedono i tuoi clienti</span><span id="num"></span></h3>
+  <div id="card"><div class="sfondo"></div>
+    <div class="galto"><div class="glogo"></div><div class="gnome"></div></div>
+    <div class="gtimbri"></div>
+    <div class="gstato" id="stato"></div>
+    <div class="gbasso"><div><b>Giulia</b>Card n. 128</div><div class="qr" id="qr" aria-hidden="true"></div></div>
+  </div>
+  <div class="azioni">
+    <button type="button" id="timbro">Aggiungi un timbro di prova</button>
+    <button type="button" class="chiaro" id="copia">Copia il link di questa card</button>
+  </div>
+</aside>
+</div>
+
+<section class="prezzo">
+  <div class="box">
+    <div>
+      <h2>La tua card, tutto incluso</h2>
+      <div class="cifra">35 €<small> al mese per sede</small></div>
+      <p class="nota">IVA esclusa se dovuta. I primi 30 giorni sono gratis, poi decidi tu.</p>
+    </div>
+    <div>
+      <ul>
+        <li>La grafica che hai creato qui, solo tua</li>
+        <li>Iscrizione dal codice QR in pochi secondi</li>
+        <li>Pagina per la cassa: un tocco per il timbro</li>
+        <li>Un timbro in più a chi porta un amico</li>
+        <li>Una mail a chi non torna da un po’, se ha detto sì agli avvisi</li>
+        <li>Cartello con il QR pronto da stampare</li>
+      </ul>
+      <a class="btn" id="attiva" target="_blank" rel="noopener" style="margin-top:18px" href="https://wa.me/393914664335">Voglio questa card</a>
+      <p class="nota" style="margin-top:8px">Si apre WhatsApp con il link della tua card già pronto. Le prime attivazioni partono a metà gennaio 2027. Qui non si paga niente.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="piede">Quello che scrivi resta su questo dispositivo finché non ci mandi tu il messaggio. <a href="https://lunelogic.it/privacy.html">Privacy</a></footer>
+
+<div class="festa" id="festa" role="dialog" aria-modal="true" aria-labelledby="festa-t">
+  <div id="chiuso" style="display:flex;flex-direction:column;align-items:center">
+    <button class="pacco" id="pacco" type="button" aria-label="Apri il premio"><span class="s"></span><span class="n"></span><span class="c"></span></button>
+    <h2 id="festa-t">Tocca il pacco</h2><p>Hai completato la card!</p>
+  </div>
+  <div class="svelato" id="svelato"><div class="medaglia" id="medaglia"></div><h2 id="sv-t"></h2><p>Mostra la card alla cassa per riceverlo.</p><button type="button" id="chiudi" style="margin-top:16px;background:#fff;color:#1C1714">Chiudi</button></div>
+</div>
+<script src="grafica.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
