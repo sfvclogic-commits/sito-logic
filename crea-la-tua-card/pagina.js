@@ -49,7 +49,6 @@ function disegna(nuovo) {
   const r = document.documentElement.style; r.setProperty('--c1', S.g.c1); r.setProperty('--c2', S.g.c2);
   $('col1').value = S.g.c1; $('col2').value = S.g.c2;
   try { localStorage.setItem(MEMORIA, JSON.stringify(dati())); } catch {}
-  $('attiva').href = 'https://wa.me/393914664335?text=' + encodeURIComponent(`Ciao! Ho creato la fidelity card${S.nome.trim() ? ' per ' + S.nome.trim() : ''} (disegno ${G.numero(S.g)}) e vorrei provarla 30 giorni gratis.\nPremio al ${S.n}° timbro: ${S.premio || 'da decidere'}.\n${link()}${S.logo ? '\nHo anche il logo, lo mando qui.' : ''}`);
 }
 function campi() {
   $('nome').value = S.nome; $('n').value = String(S.n); $('premio').value = S.premio;
@@ -73,8 +72,8 @@ function provino() {
 }
 const elenco = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
 function scriveteci(d, testo) {
-  const a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Scrivilo su WhatsApp';
-  a.href = 'https://wa.me/393914664335?text=' + encodeURIComponent('Ciao! Per la mia fidelity card vorrei: ' + testo); d.append(' ', a, ' e ti diciamo se possiamo disegnarlo.');
+  const a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Parliamone al colloquio';
+  a.href = 'https://calendar.app.google/xSWDzMmxX896HDVy7'; d.append(' ', a, ': ti diciamo se possiamo disegnarlo.');
 }
 function chiedi(testo) {
   testo = testo.trim(); if (!testo) return;
